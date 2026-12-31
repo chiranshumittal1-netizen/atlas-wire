@@ -119,8 +119,7 @@ if not stories:raise SystemExit('No eligible stories')
 cache.write_text(json.dumps(archive,ensure_ascii=False))
 out=P(tempfile.mkdtemp(dir='.',prefix='.edition-'))
 def write(f,s): (out/f).write_text(s,encoding='utf8')
-from artwork import draw
-for story in stories:write(story['id']+'.svg',draw(story))
+import frames
 earth=subprocess.run(['node',str(P('earth.mjs').resolve())],cwd=out,env={**env,'SITE_URL':'','ENABLE_ADS':'no'},capture_output=True)
 # The globe renderer expects a working copy of the cartography.
 if earth.returncode:
@@ -137,10 +136,11 @@ assert re.fullmatch(r'[\w-]*',token) and (not ad or re.fullmatch(r'ca-pub-\d{16}
 ads=ad and env.get('ENABLE_ADS')=='yes'
 if ad:write('ads.txt','google.com, '+ad[3:]+', DIRECT, f08c47fec0942fa0\n')
 css=P('paper.css').read_text()
-def art(o):return f'<img class="art" alt="Editorial illustration for {h(o["title"])}" src="{o["id"]}.svg">'
+css+=frames.css
+art=frames.image
 def path(o):return o['id']+'.html'
 def label(o):return f'<small>{o["section"]} &nbsp; / &nbsp; {fmt(o["t"])[:6]}</small>'
-def card(o,img=False):
+def card(o,img=True):
  return f'<a class="card" href="{path(o)}">{art(o) if img else ""}{label(o)}<h3>{h(o["title"])}</h3></a>'
 def external(o):
  return f'<a class="card" href="{h(o["url"])}"><small>{h(o["source"])} · {fmt(o["t"])[:6]}</small><h3>{h(o["title"])} ↗</h3></a>'
@@ -155,7 +155,7 @@ def page(file,title,body,desc='',schema=None):
  write(file,f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(title)} | Atlas Wire</title><meta name="description" content="{h(desc[:160])}">{head}<style>{css}</style><main>
  <header><small>INTERNATIONAL EDITION</small><a href="index.html">Atlas Wire</a><time>{fmt(now)}</time></header>
  <nav><a href="index.html">Front page</a>{nav}{earthlink}<a href="desk.html">Newsroom</a></nav><div id="stale"></div>{body}
- <footer><b>Atlas Wire</b> &nbsp; · &nbsp; Automated edition &nbsp; / &nbsp; Original illustrations &nbsp; / &nbsp; <a href="desk.html">Sources, corrections & privacy</a></footer></main>
+ <footer><b>Atlas Wire</b> &nbsp; · &nbsp; Automated edition &nbsp; / &nbsp; AI illustrations &nbsp; / &nbsp; <a href="desk.html">Sources, corrections & privacy</a></footer></main>{frames.script}
  <script>if(Date.now()/1000-{now}>7200)document.getElementById('stale').textContent='Saved edition · check publication dates for recent developments.'</script></html>''')
 lead=stories[0]
 others=[o for o in stories if o!=lead]
@@ -164,9 +164,9 @@ picks=[o for o in picks if o]
 def directory(items):
  return '<div class="grid">'+''.join(card(o) for o in items)+'</div>'
 page('index.html','International edition',f'''
-<div class="splash"><div><a class="hero" href="{path(lead)}">{art(lead)}{label(lead)}<h1>{h(lead['title'])}</h1><p>{h(lead['body'][0][:320])}</p><b>Read the story →</b></a></div>
+{frames.film(out,[lead]+picks)}<div class="splash"><div><a class="hero" href="{path(lead)}">{art(lead)}{label(lead)}<h1>{h(lead['title'])}</h1><p>{h(lead['body'][0][:320])}</p><b>Read the story →</b></a></div>
 <aside><h2>Latest dispatches</h2>{''.join(external(o) for o in wire[:5]) or ''.join(card(o) for o in others[:4])}</aside></div>
-<h2>Across the desks</h2><div class="grid">{''.join(card(o,True) for o in picks)}</div><h2>More to read</h2>{directory([o for o in others if o not in picks])}''','World reporting, technology, business and science in one international edition.')
+<h2>Across the desks</h2><input type="search" class="find" aria-label="Filter stories below" placeholder="Search stories below by headline or desk"><output aria-live="polite"></output><section class="rail"><div class="grid">{''.join(card(o,True) for o in picks)}</div></section><h2>More to read</h2>{directory([o for o in others if o not in picks])}''','World reporting, technology, business and science in one international edition.')
 for sec in sections:
  page(sec+'.html',sec,f'<h1>{sec}</h1>'+directory([o for o in stories if o['section']==sec])+'<h2>From the sources</h2><div class="grid">'+''.join(external(o) for o in wire if o['section']==sec)+'</div>')
 for o in stories:
@@ -180,12 +180,12 @@ for o in stories:
  <small>{o['section']} &nbsp; / &nbsp; {o['mode']}</small><h1>{h(o['title'])}</h1>
  <div class="credit">Source · <a href="{h(o['url'])}">{h(credit)} ↗</a>{licence}<br>Source date · {fmt(o['t'])} &nbsp; · &nbsp; {max(1,math.ceil(len(' '.join(o['body']).split())/200))} min read
  <button onclick="document.querySelector('article').classList.toggle('large')">Aa</button><button onclick="print()">Print</button></div>
- <p class="dek">{h(o['body'][0])}</p>{art(o)}<figcaption>Editorial illustration · {o['section']} desk</figcaption>
+ <p class="dek">{h(o['body'][0])}</p><button class="zoom" aria-label="Enlarge illustration">{art(o)}</button><figcaption>AI illustration · {o['section']} desk</figcaption>
  {paragraphs_html}<a class="source" href="{h(o['url'])}">Read the full source at {h(o['source'])} ↗</a></article>
  <h2>Keep reading</h2>{directory(related)}
  <script>onscroll=()=>document.getElementById("meter").value=scrollY/Math.max(1,document.querySelector("article").getBoundingClientRect().bottom+scrollY-innerHeight)</script>''',o['body'][0],dict({'@context':'https://schema.org','@type':'NewsArticle'},genre=o['mode'],headline=o['title'],author={'@type':'Person' if not original and o['by'] else 'Organization','name':author},citation=o['url']))
 page('desk.html','Inside the newsroom',f'''<article><h1>Inside the newsroom</h1><p>{len(stories)} stories in the rolling edition. {len(wire)} external links. Last check {fmt(now)}.</p>'''+''.join(f'<div class="card">{h(src[1])} · {len(group)} recent records · {sum(v["source"]==src[1] for v in stories)} articles retained</div>' for src,group in zip(sources,groups))+f'''
-<h2>Editorial policy</h2><p>Our software checks public feeds and selects source paragraphs by vocabulary overlap and order. Excerpts omit intervening material. Opinions belong to the credited authors. Briefings are separately written summaries. AI digests, when present, are machine-written and can contain errors. The linked publishers remain the authority for their reports. Selection does not independently verify facts.</p><p>Art is generated individually for each story. It does not document the events. The archive retains up to 30 days where storage is available. Earth maps use a separate seven-day window.</p><h2>Corrections & privacy</h2><p>{h(env.get("CONTACT") or "No public contact configured for this preview.")} Hosting providers may log visits. {'Google advertising configured for original briefings.' if ads else 'Advertising is disabled.'}</p></article>''')
+<h2>Editorial policy</h2><p>Our software checks public feeds and selects source paragraphs by vocabulary overlap and order. Excerpts omit intervening material. Opinions belong to the credited authors. Briefings are separately written summaries. AI digests, when present, are machine-written and can contain errors. The linked publishers remain the authority for their reports. Selection does not independently verify facts.</p><p>The automated desk selects AI illustrations from a reusable topic library. It does not document the events. The archive retains up to 30 days where storage is available. Earth maps use a separate seven-day window.</p><h2>Corrections & privacy</h2><p>{h(env.get("CONTACT") or "No public contact configured for this preview.")} Hosting providers may log visits. {'Google advertising configured for original briefings.' if ads else 'Advertising is disabled.'}</p></article>''')
 if base:
  write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n')
  write('sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{base}/{f}</loc></url>' for f in ['',*[s+'.html' for s in sections],*[path(o) for o in stories]])+'</urlset>')
