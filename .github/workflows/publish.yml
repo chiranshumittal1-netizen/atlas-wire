@@ -62,10 +62,9 @@ jobs:
           PY
       - run: node build.mjs
         env:
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          SITE_URL: https://atlas-wire-news.netlify.app
           LOCAL_WRITER: ${{ vars.LOCAL_WRITER || 'yes' }}
-          GOOGLE_VERIFY: ${{ vars.GOOGLE_VERIFY }}
-          ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
+          ADSENSE_CLIENT: ca-pub-7300064695840012
           CONTACT: ${{ vars.CONTACT }}
           ENABLE_ADS: ${{ vars.ENABLE_ADS }}
       - name: Return generated model metadata to runner
@@ -73,6 +72,17 @@ jobs:
         run: |
           docker stop desk-model || true
           sudo chown -R "$(id -u):$(id -g)" .models
+      - name: Add Google verification to the homepage
+        env:
+          GOOGLE_VERIFY: ${{ secrets.GOOGLE_VERIFY }}
+        run: |
+          python3 - <<'PY'
+          import os, re, pathlib
+          token=os.environ['GOOGLE_VERIFY']
+          assert re.fullmatch(r'[A-Za-z0-9_-]+',token)
+          page=pathlib.Path('public/index.html')
+          page.write_text(page.read_text().replace('<title>',f'<meta name="google-site-verification" content="{token}"><title>',1))
+          PY
       - name: Verify edition
         run: |
           echo "### Atlas Wire edition ($GITHUB_EVENT_NAME)" >> "$GITHUB_STEP_SUMMARY"
