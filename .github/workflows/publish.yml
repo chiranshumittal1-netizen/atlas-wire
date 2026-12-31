@@ -88,8 +88,22 @@ jobs:
           echo "### Atlas Wire edition ($GITHUB_EVENT_NAME)" >> "$GITHUB_STEP_SUMMARY"
           echo "AI digests published: $(grep -l 'AI digest · single source' public/story-*.html | wc -l)" >> "$GITHUB_STEP_SUMMARY"
           echo "Distinct illustrations: $(sha256sum public/*.svg | cut -d' ' -f1 | sort -u | wc -l)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Install IndexNow public ownership proof
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          python3 - <<'PYCODE'
+          import os, re, pathlib
+          key=os.environ.get('INDEXNOW_KEY','').strip()
+          if key:
+              assert re.fullmatch(r'[a-f0-9]{32,64}',key)
+              pathlib.Path('public',key+'.txt').write_text(key,encoding='ascii')
+          PYCODE
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: public
       - uses: actions/deploy-pages@v4
         id: deployment
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
