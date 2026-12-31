@@ -47,6 +47,20 @@ jobs:
           done
           docker exec desk-model ollama list
           docker exec desk-model ollama show qwen2.5:1.5b >/dev/null || docker exec desk-model ollama pull qwen2.5:1.5b
+          docker exec desk-model chmod -R a+rX /root/.ollama/models
+      - name: Retry previously held drafts once after writer upgrade
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          f = Path('archive.json')
+          if f.exists():
+              items = json.loads(f.read_text())
+              for o in items.values():
+                  if o.get('attempt', 0) < 1798689000:
+                      o.pop('attempt', None)
+              f.write_text(json.dumps(items))
+          PY
       - run: node build.mjs
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
