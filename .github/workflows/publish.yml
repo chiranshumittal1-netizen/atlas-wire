@@ -47,7 +47,6 @@ jobs:
           done
           docker exec desk-model ollama list
           docker exec desk-model ollama show qwen2.5:1.5b >/dev/null || docker exec desk-model ollama pull qwen2.5:1.5b
-          docker exec desk-model chmod -R a+rX /root/.ollama/models
       - name: Retry previously held drafts once after writer upgrade
         run: |
           python3 - <<'PY'
@@ -69,6 +68,11 @@ jobs:
           ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
           CONTACT: ${{ vars.CONTACT }}
           ENABLE_ADS: ${{ vars.ENABLE_ADS }}
+      - name: Return generated model metadata to runner
+        if: vars.LOCAL_WRITER != 'no'
+        run: |
+          docker stop desk-model || true
+          sudo chown -R "$(id -u):$(id -g)" .models
       - name: Verify edition
         run: |
           echo "### Atlas Wire edition ($GITHUB_EVENT_NAME)" >> "$GITHUB_STEP_SUMMARY"
