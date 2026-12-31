@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '17,47 * * * *'
+    - cron: '13,43 * * * *'
 permissions:
   contents: read
   pages: write
@@ -81,7 +81,7 @@ jobs:
           token=os.environ['GOOGLE_VERIFY']
           assert re.fullmatch(r'[A-Za-z0-9_-]+',token)
           page=pathlib.Path('public/index.html')
-          page.write_text(page.read_text().replace('<title>',f'<meta name="google-site-verification" content="{token}"><title>',1))
+          page.write_text(page.read_text().replace('<html lang="en">','<html lang="en"><head>',1).replace('<main>','</head><body><main>',1).replace('</html>','</body></html>',1).replace('<title>',f'<meta name="google-site-verification" content="{token}"><title>',1))
           PY
       - name: Verify edition
         run: |
