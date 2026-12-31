@@ -48,6 +48,7 @@ def run(root, base, report):
     for f,s in sorted(pages.items()):
         title = titles[f]
         story = f.startswith('story-')
+        lens = f.startswith('explainer-')
         lead = match('<p class="dek">(.*?)</p>',s)
         desc = match('<meta name="description" content="([^"]*)"',s)
         if lead:
@@ -62,7 +63,7 @@ def run(root, base, report):
         before = originals[f]
         s = re.sub(r'<(?:link rel="canonical"|meta name="description"|meta property="og:(?:url|type|title|description)") [^>]*>','',s)
         tags = f'<link rel="canonical" href="{url(f)}"><meta name="description" content="{esc(desc)}">'
-        for key,value in dict(url=url(f),title=title,description=desc,type='article' if story else 'website').items():
+        for key,value in dict(url=url(f),title=title,description=desc,type='article' if story or lens else 'website').items():
             tags += f'<meta property="og:{key}" content="{esc(value)}">'
         s = s.replace('</title>','</title>'+tags,1)
         pattern = r'<script type="application/ld\+json">(.*?)</script>'
@@ -73,6 +74,9 @@ def run(root, base, report):
                         publisher={'@type':'Organization','name':'Atlas Wire','url':base+'/'})
             if data.get('author',{}).get('name')=='Atlas Wire':
                 data['author']['@type']='Organization'
+            s = s[:m.start()]+script(data)+s[m.end():]
+        if lens and data.get('@type')=='Article':
+            data.update(mainEntityOfPage=url(f),description=desc,inLanguage='en')
             s = s[:m.start()]+script(data)+s[m.end():]
         if f=='index.html' and not m:
             s = s.replace('</title>'+tags, '</title>'+tags+script({'@context':'https://schema.org','@type':'WebSite','name':'Atlas Wire','url':base+'/'}),1)
@@ -128,6 +132,13 @@ total.textContent=n+' shown'}q.oninput=mode.onchange=filterPages;filterPages()</
                 and record.get('headline') == titles[path.name]
                 and not re.search(r'<meta name="robots"[^>]*noindex',html,re.I)):
             raise ValueError(f'Failed search checks for {path.name}')
+    for path in root.glob('explainer-*.html'):
+        html=path.read_text();record=re.search(pattern,html,re.S);data=json.loads(record[1]) if record else {};target=url(path.name)
+        image_url=data.get('image','');video=data.get('video',{});image_path=root/image_url.rsplit('/',1)[-1] if image_url else None
+        if not (target in listed and data.get('@type')=='Article' and data.get('headline')==titles[path.name] and data.get('mainEntityOfPage')==target and data.get('citation') and image_path and image_path.is_file() and 'rel="canonical"' in html and '<img ' in html and 'alt=' in html):
+            raise ValueError(f'Failed Lens SEO checks for {path.name}')
+        if video and not ((root/video.get('contentUrl','').rsplit('/',1)[-1]).is_file() and 'preload="none"' in html):
+            raise ValueError(f'Failed Lens video checks for {path.name}')
     summary=f'Atlas Search Desk · {len(pages)} pages · {len(reachable)} in sitemap · {rows} need review'
     print(summary)
     if os.getenv('GITHUB_STEP_SUMMARY'):
