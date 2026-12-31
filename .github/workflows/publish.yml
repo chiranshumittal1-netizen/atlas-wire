@@ -34,14 +34,18 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: .models
-          key: ollama-qwen25-15b-v1
+          key: ollama-qwen25-15b-v2
       - name: Start local AI writer
         if: vars.LOCAL_WRITER != 'no'
         continue-on-error: true
         run: |
           mkdir -p .models
           docker run -d -v "$PWD/.models:/root/.ollama/models" --name desk-model -p 127.0.0.1:11434:11434 ollama/ollama
-          curl --retry 8 --retry-connrefused -fsS http://127.0.0.1:11434/
+          for attempt in {1..45}; do
+            if docker exec desk-model ollama list >/dev/null 2>&1; then break; fi
+            sleep 2
+          done
+          docker exec desk-model ollama list
           docker exec desk-model ollama show qwen2.5:1.5b >/dev/null || docker exec desk-model ollama pull qwen2.5:1.5b
       - run: node build.mjs
         env:
@@ -51,6 +55,11 @@ jobs:
           ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
           CONTACT: ${{ vars.CONTACT }}
           ENABLE_ADS: ${{ vars.ENABLE_ADS }}
+      - name: Verify edition
+        run: |
+          echo "### Atlas Wire edition ($GITHUB_EVENT_NAME)" >> "$GITHUB_STEP_SUMMARY"
+          echo "AI digests published: $(grep -l 'AI digest · single source' public/story-*.html | wc -l)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Distinct illustrations: $(sha256sum public/*.svg | cut -d' ' -f1 | sort -u | wc -l)" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
