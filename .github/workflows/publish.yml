@@ -1,0 +1,58 @@
+name: Atlas Wire
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17,47 * * * *'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/configure-pages@v5
+        id: pages
+      - uses: actions/cache@v4
+        with:
+          path: archive.json
+          key: edition-${{ github.run_id }}
+          restore-keys: edition-
+      - uses: actions/cache@v4
+        with:
+          path: .models
+          key: ollama-qwen25-15b-v1
+      - name: Start local AI writer
+        if: vars.LOCAL_WRITER != 'no'
+        continue-on-error: true
+        run: |
+          mkdir -p .models
+          docker run -d -v "$PWD/.models:/root/.ollama/models" --name desk-model -p 127.0.0.1:11434:11434 ollama/ollama
+          curl --retry 8 --retry-connrefused -fsS http://127.0.0.1:11434/
+          docker exec desk-model ollama show qwen2.5:1.5b >/dev/null || docker exec desk-model ollama pull qwen2.5:1.5b
+      - run: node build.mjs
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          LOCAL_WRITER: ${{ vars.LOCAL_WRITER || 'yes' }}
+          GOOGLE_VERIFY: ${{ vars.GOOGLE_VERIFY }}
+          ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
+          CONTACT: ${{ vars.CONTACT }}
+          ENABLE_ADS: ${{ vars.ENABLE_ADS }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        id: deployment
