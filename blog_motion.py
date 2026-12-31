@@ -96,6 +96,19 @@ def scene(slug,t):
   for i in range(30):
    a=math.pi+i*math.pi/29;b1=math.pi+(i+1)*math.pi/29;line(b,480+42*math.cos(a),246+41*math.sin(a),480+42*math.cos(b1),246+41*math.sin(b1),(220,220,184),10)
   poly(b,[(422,245),(538,245),(553,256),(553,326),(438,326),(422,314)],(208,177,119));rect(b,422,245,116,69,(234,213,159));disk(b,480,278,11,(39,75,92));rect(b,476,279,8,18,(39,75,92))
+ elif slug=='new-year-time-zones':
+  # Two dimensional clocks at the same instant. Clock hands and dates remain factual.
+  for cx,accent,hour in [(280,(149,215,199),0),(680,(232,192,128),9)]:
+   disk(b,cx,287,109,(13,32,47));sphere(b,cx,274,109,(43,100,117))
+   ellipse(b,cx,274,108,108,accent,3)
+   for k in range(12):
+    a=k*math.pi/6-math.pi/2
+    line(b,cx+88*math.cos(a),274+88*math.sin(a),cx+98*math.cos(a),274+98*math.sin(a),(214,224,207),3)
+   a=hour*math.pi/6-math.pi/2
+   line(b,cx,274,cx+61*math.cos(a),274+61*math.sin(a),(245,236,202),7)
+   line(b,cx,274,cx,196,(245,236,202),5);disk(b,cx,274,8,(245,236,202))
+  line(b,389,274,571,274,(104,155,161),3)
+  phase=(t*.45)%1;sphere(b,389+182*phase,274,8,(230,214,162))
  else:
   # Generic perspective knowledge cards for future guides; article facts supply the titles.
   for i in range(3):
@@ -116,6 +129,7 @@ def render(slug,out):
  if slug=='earthquake-magnitude':title='One event. Different shaking.';caps=['Magnitude measures the size of the earthquake.','Local shaking can differ at two observation sites.','Read the map legend before comparing events.']
  elif slug=='solar-lunar-eclipse':title='Solar or lunar?';caps=['Solar eclipse: Moon between Sun and Earth.','Lunar eclipse: Earth between Sun and Moon.','The alignment changes which shadow is cast.']
  elif slug=='post-quantum-cryptography':title='Digital trust in the quantum era';caps=['New cryptographic methods prepare for future risks.','Confidentiality and authenticity address different needs.','A standard is not the same as universal adoption.']
+ elif slug=='new-year-time-zones':title='One instant. Two calendar dates.';caps=['14:00 UTC on December 31: two local clock times.','Left: UTC+10, midnight on January 1.','Right: UTC-5, 09:00 on December 31.']
  else:title=article['title'];caps=[x['heading'] for x in article['sections'][:3]]
  if not shutil.which('ffmpeg'):raise RuntimeError('FFmpeg is not available')
  out=Path(out).resolve();out.parent.mkdir(parents=True,exist_ok=True)
