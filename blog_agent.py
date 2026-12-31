@@ -60,6 +60,20 @@ TOPICS['new-year-time-zones']={
  'news':('A practical guide to international news timestamps','For a countdown, event announcement or breaking-news update, look for the complete date, time and UTC offset. If a report supplies only a time of day, find the location and date before comparing it with other reports. This avoids confusing a single event with multiple events just because different countries label the same instant with different calendar dates.','IANA: Time Zone Database')},
  'related':'World.html'}
 
+TOPICS['aurora-forecast']={
+ 'title':'How to read an aurora forecast and the Kp index',
+ 'aliases':('aurora forecast','northern lights','southern lights','geomagnetic storm','kp index'),
+ 'description':'Learn why the northern and southern lights occur, how to interpret the Kp index and forecast maps, and why a high index cannot promise a local sighting.',
+ 'sources':{'NASA: Aurora science':'https://science.nasa.gov/sun/auroras/','NASA: Finding and photographing auroras':'https://science.nasa.gov/feature/nasas-guide-to-finding-and-photographing-auroras/','NOAA: Short-term aurora forecast':'https://www.spaceweather.gov/products/aurora-30-minute-forecast'},
+ 'facts':{
+ 'meaning':('Why the sky glows','Energy from the solar wind can build up in the region controlled by Earth’s magnetic field. When energetic particles eventually reach the upper atmosphere, collisions transfer some of that energy to gases. Those gases give off light as they return to lower energy levels. Auroras are therefore part of the interaction between Earth and the Sun, not reflections of sunlight on clouds.','NASA: Aurora science'),
+ 'colour':('What the colours tell us','Light from excited oxygen can appear green or red, depending partly on altitude and the energy of the interaction. Nitrogen can contribute blue or pink tones. The combined colours visible from a particular place depend on the emissions along the observer’s line of sight. A green photograph alone does not reveal how strong a geomagnetic storm was.','NASA: Aurora science'),
+ 'index':('Kp: a broad indicator, not a local timetable','The Kp index summarizes geomagnetic activity on a scale running from zero to nine. Larger values generally point toward a greater chance that auroral displays could extend farther from the poles. But Kp is not a clock predicting exactly when light will appear above one town. Treat it as context for the overall space-weather conditions and use location-specific information for viewing.','NASA: Finding and photographing auroras'),
+ 'map':('Read the forecast map and its timestamp','NOAA publishes maps for both hemispheres based on a model of expected auroral activity. The usual short-term outlook extends roughly half an hour to an hour and a half, depending on solar-wind travel time; when actual upstream data are unavailable, the substitute calculation has no advance lead time. The shaded area is a model estimate. Check the hemisphere, time and map legend before interpreting its colours.','NOAA: Short-term aurora forecast'),
+ 'conditions':('An aurora can be present but hard to see','A bright aurora may be visible near the horizon even if the active area is not directly overhead. Daylight, cloud cover and the brightness of the surroundings make local visibility a separate question from geomagnetic activity. Use a safe, dark viewing location with a clear horizon, and check the local weather as well as the space-weather forecast.','NASA: Finding and photographing auroras'),
+ 'example':('A simple way to interpret tonight’s headlines','Suppose a report announces elevated geomagnetic activity. Before assuming you will see northern lights, check when the notice was issued and whether the updated forecast map shows activity near your part of the world. Then consider whether it will be dark and clear there. These checks help you distinguish a promising opportunity from a prediction that applies to some other place or time.','NOAA: Short-term aurora forecast')},
+ 'related':'Science.html'}
+
 def candidates(query_rows,trend_rows):
  result=[]
  for slug,t in TOPICS.items():

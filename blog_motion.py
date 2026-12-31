@@ -109,6 +109,26 @@ def scene(slug,t):
    line(b,cx,274,cx,196,(245,236,202),5);disk(b,cx,274,8,(245,236,202))
   line(b,389,274,571,274,(104,155,161),3)
   phase=(t*.45)%1;sphere(b,389+182*phase,274,8,(230,214,162))
+ elif slug=='aurora-forecast':
+  # Original schematic of aurora bands; not a numeric forecast or event image.
+  for r in (134,172,215):ellipse(b,480,293,r,r*.54,(55,103,120),1)
+  sphere(b,480,292,107,(69,145,165))
+  for dy in [-32,0,31]:
+   rx=int(math.sqrt(107*107-dy*dy));ellipse(b,480,292+dy,rx,17,(116,171,178),1)
+  for a in range(-90,91,6):
+   x=480+a*.94
+   y=236+9*math.cos(a*.04+t*1.3)+5*math.sin(a*.13-t*1.1)
+   h=20+17*(.5+.5*math.sin(a*.11+t*2))
+   line(b,x,y-h,x+3,y,(99,209,175),3)
+   line(b,x,y-2,x+6,y+4,(171,242,193),3)
+  for a in range(-75,76,8):
+   x=480+a;y=368+5*math.sin(a*.08+t*1.3)
+   line(b,x,y,x+3,y+9,(102,196,167),3)
+  for j in range(6):
+   f=(t*.45+j/6)%1
+   x=90+260*f;y=230+32*j
+   sphere(b,x,y,4,(236,206,144))
+  if t>=4:ellipse(b,480,293,160+25*ease((t-4)/4),94,(127,211,200),2)
  else:
   # Generic perspective knowledge cards for future guides; article facts supply the titles.
   for i in range(3):
@@ -130,6 +150,7 @@ def render(slug,out):
  elif slug=='solar-lunar-eclipse':title='Solar or lunar?';caps=['Solar eclipse: Moon between Sun and Earth.','Lunar eclipse: Earth between Sun and Moon.','The alignment changes which shadow is cast.']
  elif slug=='post-quantum-cryptography':title='Digital trust in the quantum era';caps=['New cryptographic methods prepare for future risks.','Confidentiality and authenticity address different needs.','A standard is not the same as universal adoption.']
  elif slug=='new-year-time-zones':title='One instant. Two calendar dates.';caps=['14:00 UTC on December 31: two local clock times.','Left: UTC+10, midnight on January 1.','Right: UTC-5, 09:00 on December 31.']
+ elif slug=='aurora-forecast':title='Reading the aurora forecast';caps=['Solar-wind energy interacts with Earth’s magnetic field.','Kp describes broad geomagnetic activity, not a local time.','Check forecast location, darkness and local cloud cover.']
  else:title=article['title'];caps=[x['heading'] for x in article['sections'][:3]]
  if not shutil.which('ffmpeg'):raise RuntimeError('FFmpeg is not available')
  out=Path(out).resolve();out.parent.mkdir(parents=True,exist_ok=True)
