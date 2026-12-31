@@ -86,6 +86,16 @@ def scene(slug,t):
   ellipse(b,620,270,220,120,(70,113,128),1);ellipse(b,620,270,168,80,(40,87,105),1)
   sphere(b,166,270,77,(245,160,73));sphere(b,earth_x,earth_y,58,(81,164,172));sphere(b,moon_x,moon_y,30,(190,184,158) if f<.5 else (190,115,91));
   for x,y in [(166,270),(earth_x,earth_y),(moon_x,moon_y)]:line(b,x,y+75,x,y+95,(80,121,132),1)
+ elif slug=='post-quantum-cryptography':
+  # Dimensional abstract lock with pulsing network links; high-level illustration only.
+  pts=[(110,202),(160,340),(310,180),(308,367),(650,180),(652,367),(800,202),(850,340)]
+  for i,(x,y) in enumerate(pts):
+   line(b,x,y,480,276,(60,110,123),2);phase=(t*.55+i*.15)%1;px=x+(480-x)*phase;py=y+(276-y)*phase;sphere(b,px,py,5,(208,221,166));sphere(b,x,y,13,(93,160,172))
+  poly(b,[(480,143),(605,193),(605,304),(480,405),(355,304),(355,193)],(48,89,107));poly(b,[(480,143),(605,193),(605,304),(480,405),(480,352),(566,282),(566,218)],(29,61,80))
+  # Shackle in front of the shield; body depth, not a model of any real device.
+  for i in range(30):
+   a=math.pi+i*math.pi/29;b1=math.pi+(i+1)*math.pi/29;line(b,480+42*math.cos(a),246+41*math.sin(a),480+42*math.cos(b1),246+41*math.sin(b1),(220,220,184),10)
+  poly(b,[(422,245),(538,245),(553,256),(553,326),(438,326),(422,314)],(208,177,119));rect(b,422,245,116,69,(234,213,159));disk(b,480,278,11,(39,75,92));rect(b,476,279,8,18,(39,75,92))
  else:
   # Generic perspective knowledge cards for future guides; article facts supply the titles.
   for i in range(3):
@@ -105,6 +115,7 @@ def render(slug,out):
  if not article.get('eligible'):raise ValueError('Source gate rejected clip topic')
  if slug=='earthquake-magnitude':title='One event. Different shaking.';caps=['Magnitude measures the size of the earthquake.','Local shaking can differ at two observation sites.','Read the map legend before comparing events.']
  elif slug=='solar-lunar-eclipse':title='Solar or lunar?';caps=['Solar eclipse: Moon between Sun and Earth.','Lunar eclipse: Earth between Sun and Moon.','The alignment changes which shadow is cast.']
+ elif slug=='post-quantum-cryptography':title='Digital trust in the quantum era';caps=['New cryptographic methods prepare for future risks.','Confidentiality and authenticity address different needs.','A standard is not the same as universal adoption.']
  else:title=article['title'];caps=[x['heading'] for x in article['sections'][:3]]
  if not shutil.which('ffmpeg'):raise RuntimeError('FFmpeg is not available')
  out=Path(out).resolve();out.parent.mkdir(parents=True,exist_ok=True)
