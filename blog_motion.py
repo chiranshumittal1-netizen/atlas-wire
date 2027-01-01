@@ -142,6 +142,21 @@ def scene(slug,t):
    for j in range(1,4):
     f=j/4;line(b,cx-177+299*f,212-36*f,cx-122+299*f,376-36*f,(117,153,155),1)
     line(b,cx-177+55*f,212+164*f,cx+122+55*f,176+164*f,(117,153,155),1)
+ elif slug=='quadrantid-meteor-shower':
+  # Perspective of apparent radiant, deliberately not a sky chart or numeric rate.
+  cx,cy=480,276
+  for j in range(44):
+   x=50+(j*173)%850;y=142+(j*89)%265
+   disk(b,x,y,1 if j%5 else 2,(125,166,179))
+  ellipse(b,cx,cy,210,115,(49,84,103),1);ellipse(b,cx,cy,145,75,(58,98,113),1)
+  for i,(dx,dy) in enumerate([(-360,-98),(-300,138),(334,-112),(347,120),(18,156),(-150,-122)]):
+   line(b,cx,cy,cx+dx,cy+dy,(63,109,124),1)
+   f=(t*.36+i*.19)%1;start=max(.13,f-.28);end=max(.14,f)
+   for k in range(6):
+    a=start+(end-start)*k/6;b2=start+(end-start)*(k+1)/6
+    line(b,cx+dx*a,cy+dy*a,cx+dx*b2,cy+dy*b2,mix((81,147,162),(255,234,166),k/5),2)
+   if f>.14:sphere(b,cx+dx*f,cy+dy*f,4,(245,218,145))
+  ellipse(b,cx,cy,16,16,(133,223,204),2);disk(b,cx,cy,4,(239,226,164))
  else:
   # Generic perspective knowledge cards for future guides; article facts supply the titles.
   for i in range(3):
@@ -165,6 +180,7 @@ def render(slug,out):
  elif slug=='new-year-time-zones':title='One instant. Two calendar dates.';caps=['14:00 UTC on December 31: two local clock times.','Left: UTC+10, midnight on January 1.','Right: UTC-5, 09:00 on December 31.']
  elif slug=='aurora-forecast':title='Reading the aurora forecast';caps=['Solar-wind energy interacts with Earth’s magnetic field.','Kp describes broad geomagnetic activity, not a local time.','Check forecast location, darkness and local cloud cover.']
  elif slug=='tornado-watch-warning':title='Watch or warning?';caps=['Left: watch = potential tornadoes; prepare.','Right: warning = tornado threat; shelter now.','A warning can occur without a prior watch.']
+ elif slug=='quadrantid-meteor-shower':title='Why meteors seem to radiate';caps=['Earth passes through a narrow trail of particles.','Meteor tracks appear to extend from a radiant.','Ideal hourly rates are not local visibility promises.']
  else:title=article['title'];caps=[x['heading'] for x in article['sections'][:3]]
  if not shutil.which('ffmpeg'):raise RuntimeError('FFmpeg is not available')
  out=Path(out).resolve();out.parent.mkdir(parents=True,exist_ok=True)

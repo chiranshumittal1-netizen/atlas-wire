@@ -88,6 +88,20 @@ TOPICS['tornado-watch-warning']={
  'example':('Check the original alert, not a screenshot','If a news report mentions a watch or a warning, use the official alert to establish the affected locations and valid period. An old screenshot may not reflect the present situation. This article explains US alert terminology; it is not a live warning or a local forecast. For current alerts and instructions, consult your local National Weather Service office and https://www.weather.gov/.','NOAA: Staying ahead of storms')},
  'related':'earth.html'}
 
+TOPICS['quadrantid-meteor-shower']={
+ 'title':'Quadrantid meteor shower: why the peak is so brief',
+ 'aliases':('quadrantid','meteor shower peak','zenithal hourly rate','meteor radiant'),
+ 'description':'Understand the Quadrantid meteor shower, its short early-January peak, apparent radiant and the difference between an ideal hourly rate and what you may see.',
+ 'sources':{'NASA: Quadrantids':'https://science.nasa.gov/solar-system/meteors-meteorites/quadrantids/','NASA: Meteor showers':'https://science.nasa.gov/solar-system/meteors-meteorites/meteor-showers/','IMO: Observing major meteor showers':'https://www.imo.net/observations/methods/visual-observation/major/'},
+ 'facts':{
+ 'origin':('A streak of light, not a falling star','A meteor shower takes place when Earth moves through the trail of small particles left by an object in the solar system. When a particle enters the atmosphere, its intense interaction with the air produces a visible streak. Some of the dust trails that give rise to showers originate from asteroids rather than comets. Repeated encounters with a trail explain why many named showers return each year.','NASA: Meteor showers'),
+ 'peak':('Why the Quadrantids peak for only a few hours','The Quadrantids arrive annually around the beginning of January and are associated with asteroid 2003 EH1. Earth crosses the relatively narrow particle stream at a steep angle, which results in a brief period of maximum activity. For comparison, a wider stream can keep Earth encountering elevated numbers of particles for longer. A peak date is therefore more useful when understood alongside the expected duration of the maximum.','NASA: Quadrantids'),
+ 'radiant':('The radiant is a direction, not the source','Tracing the apparent paths of the Quadrantid meteors backward leads toward a common region near the modern constellation Boötes. Their name comes from a historical constellation no longer on the modern list. The stars in that region are not shedding the particles; the apparent convergence is a perspective effect. Meteor streaks can appear in other parts of the sky too.','NASA: Quadrantids'),
+ 'rate':('What an ideal hourly rate measures','Astronomers use the zenithal hourly rate, or ZHR, to compare shower activity under standardized viewing conditions. It describes an idealized hourly count for dark, clear skies with the radiant directly overhead. A particular observer may count much less, especially if the radiant is low. Moonlight, haze and artificial lighting can hide fainter meteors, even when the actual shower activity is strong.','IMO: Observing major meteor showers'),
+ 'conditions':('A good observing window is local','The Quadrantids generally favor observers in the Northern Hemisphere during nighttime and the hours before dawn. However, a short maximum may occur at a time when a particular location is already in daylight. A weather forecast and the expected elevation of the radiant can help distinguish the global peak from an opportunity that is realistically visible locally.','NASA: Quadrantids'),
+ 'example':('Read the date and conditions together','NASA lists the 2027 Quadrantid peak night as January 3–4. That is a dated annual estimate, not a guarantee of local visibility. For later years, refer to the updated annual calendar rather than reusing this date. When assessing a meteor-shower headline, compare the published peak with your location, sky darkness and weather.','NASA: Meteor showers')},
+ 'related':'Science.html'}
+
 def candidates(query_rows,trend_rows):
  result=[]
  for slug,t in TOPICS.items():
