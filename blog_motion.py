@@ -129,6 +129,19 @@ def scene(slug,t):
    x=90+260*f;y=230+32*j
    sphere(b,x,y,4,(236,206,144))
   if t>=4:ellipse(b,480,293,160+25*ease((t-4)/4),94,(127,211,200),2)
+ elif slug=='tornado-watch-warning':
+  # Fictional, static comparison of regional potential and specific threat.
+  for cx,accent,small in [(260,(229,177,103),False),(700,(205,105,102),True)]:
+   top=[(cx-177,212),(cx+122,176),(cx+177,340),(cx-122,376)]
+   poly(b,[(cx-177,212),(cx-122,376),(cx-122,389),(cx-177,225)],(15,34,47))
+   poly(b,[(cx-122,376),(cx+177,340),(cx+177,353),(cx-122,389)],(21,49,59))
+   poly(b,top,(54,101,112))
+   area=[(cx-148,239),(cx+92,210),(cx+144,322),(cx-102,350)] if not small else [(cx-65,251),(cx-11,226),(cx+76,287),(cx+54,315),(cx-42,295)]
+   glow=.85+.15*ease(t/4) if not small else .8+.2*ease((t-4)/3)
+   poly(b,area,mix((54,101,112),accent,glow))
+   for j in range(1,4):
+    f=j/4;line(b,cx-177+299*f,212-36*f,cx-122+299*f,376-36*f,(117,153,155),1)
+    line(b,cx-177+55*f,212+164*f,cx+122+55*f,176+164*f,(117,153,155),1)
  else:
   # Generic perspective knowledge cards for future guides; article facts supply the titles.
   for i in range(3):
@@ -151,6 +164,7 @@ def render(slug,out):
  elif slug=='post-quantum-cryptography':title='Digital trust in the quantum era';caps=['New cryptographic methods prepare for future risks.','Confidentiality and authenticity address different needs.','A standard is not the same as universal adoption.']
  elif slug=='new-year-time-zones':title='One instant. Two calendar dates.';caps=['14:00 UTC on December 31: two local clock times.','Left: UTC+10, midnight on January 1.','Right: UTC-5, 09:00 on December 31.']
  elif slug=='aurora-forecast':title='Reading the aurora forecast';caps=['Solar-wind energy interacts with Earth’s magnetic field.','Kp describes broad geomagnetic activity, not a local time.','Check forecast location, darkness and local cloud cover.']
+ elif slug=='tornado-watch-warning':title='Watch or warning?';caps=['Left: watch = potential tornadoes; prepare.','Right: warning = tornado threat; shelter now.','A warning can occur without a prior watch.']
  else:title=article['title'];caps=[x['heading'] for x in article['sections'][:3]]
  if not shutil.which('ffmpeg'):raise RuntimeError('FFmpeg is not available')
  out=Path(out).resolve();out.parent.mkdir(parents=True,exist_ok=True)

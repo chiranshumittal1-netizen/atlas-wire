@@ -74,6 +74,20 @@ TOPICS['aurora-forecast']={
  'example':('A simple way to interpret tonight’s headlines','Suppose a report announces elevated geomagnetic activity. Before assuming you will see northern lights, check when the notice was issued and whether the updated forecast map shows activity near your part of the world. Then consider whether it will be dark and clear there. These checks help you distinguish a promising opportunity from a prediction that applies to some other place or time.','NOAA: Short-term aurora forecast')},
  'related':'Science.html'}
 
+TOPICS['tornado-watch-warning']={
+ 'title':'Tornado watch vs warning: how to read US weather alerts',
+ 'aliases':('tornado watch','tornado warning','tornado emergency','tornado alerts'),
+ 'description':'Understand what a tornado watch, warning and emergency mean in the United States, how their areas differ, and why local official warnings take priority.',
+ 'sources':{'NWS: Understand tornado alerts':'https://www.weather.gov/safety/tornado-ww','NWS: Severe weather questions':'https://www.weather.gov/rnk/FAQSevereWx','NOAA: Staying ahead of storms':'https://www.noaa.gov/jetstream/thunderstorms/staying-ahead-of-storms','NSSL: Tornado questions':'https://www.nssl.noaa.gov/education/svrwx101/tornadoes/faq/'},
+ 'facts':{
+ 'watch':('A watch describes conditions that could produce tornadoes','In the United States, the Storm Prediction Center identifies areas where the atmosphere may support tornado development. A watch can span multiple counties because the potential threat is regional rather than a confirmed single storm path. Its purpose is to put people on notice to prepare for possible severe weather. A watch does not predict a tornado at every location inside its boundary.','NOAA: Staying ahead of storms'),
+ 'warning':('A warning calls for immediate action','Local National Weather Service offices issue warnings when evidence from radar or observers indicates a tornado threat. A warning covering your location is a reason to shelter immediately, not to wait for visual confirmation. Follow the official local instructions; move away from windows to an interior space on the lowest level of a robust building. If in a mobile home, vehicle or outdoors, seek the nearest substantial shelter.','NWS: Understand tornado alerts'),
+ 'area':('Why the areas can look different on a map','A warning may focus on a much smaller area than a watch because forecasters are assessing the path of a particular storm. Radar evidence can support a warning even when no observer has confirmed a funnel on the ground. Warning boundaries represent an assessment of a threat, not a precise promise about the location of damage.','NSSL: Tornado questions'),
+ 'sequence':('There does not have to be a watch first','Watch and warning are separate alert products, not mandatory steps in a countdown. A local storm can become dangerous even when widespread conditions have not supported issuance of a watch. An official warning can therefore appear without a prior watch covering that location. The warning still warrants the same urgency.','NWS: Severe weather questions'),
+ 'emergency':('A tornado emergency is a particularly serious warning','The National Weather Service reserves its highest tornado alert for an exceptionally dangerous situation involving a violent tornado and a severe threat to people and property. It is not a routine part of every storm. Never wait for this highest designation before taking shelter under a tornado warning.','NWS: Understand tornado alerts'),
+ 'example':('Check the original alert, not a screenshot','If a news report mentions a watch or a warning, use the official alert to establish the affected locations and valid period. An old screenshot may not reflect the present situation. This article explains US alert terminology; it is not a live warning or a local forecast. For current alerts and instructions, consult your local National Weather Service office and https://www.weather.gov/.','NOAA: Staying ahead of storms')},
+ 'related':'earth.html'}
+
 def candidates(query_rows,trend_rows):
  result=[]
  for slug,t in TOPICS.items():
