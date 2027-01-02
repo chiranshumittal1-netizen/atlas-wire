@@ -102,6 +102,21 @@ TOPICS['quadrantid-meteor-shower']={
  'example':('Read the date and conditions together','NASA lists the 2027 Quadrantid peak night as January 3–4. That is a dated annual estimate, not a guarantee of local visibility. For later years, refer to the updated annual calendar rather than reusing this date. When assessing a meteor-shower headline, compare the published peak with your location, sky darkness and weather.','NASA: Meteor showers')},
  'related':'Science.html'}
 
+TOPICS['ramadan-moon-calendar']={
+ 'title':'Why Ramadan changes dates: the Moon, calendar and 2027 estimate',
+ 'aliases':('ramadan','islamic calendar','lunar calendar','crescent moon','moon sighting','eid date'),
+ 'description':'Why Ramadan shifts earlier on the Gregorian calendar each year, how the crescent is observed, and why February 8, 2027 is an estimate rather than a universal start date.',
+ 'sources':{'US Naval Observatory: Islamic calendar':'https://aa.usno.navy.mil/faq/islamic','Royal Observatory Greenwich: New crescent Moon':'https://www.rmg.co.uk/stories/space-astronomy/how-sight-new-crescent-moon','US Naval Observatory: Crescent visibility':'https://aa.usno.navy.mil/faq/crescent','US Naval Observatory: 2027 calculated observances':'https://aa.usno.navy.mil/calculated/observances/islamic?year=2027'},
+ 'facts':{
+ 'answer':('Why the dates move','Ramadan is month nine of the Islamic calendar. Because twelve lunar months total roughly 354 days, rather than the approximately 365 days of a solar year, the month generally arrives about eleven days earlier in the Gregorian calendar each year. The religious month itself has not moved within the Islamic calendar.','US Naval Observatory: Islamic calendar'),
+ 'phases':('New Moon and visible crescent are not the same event','The astronomical New Moon marks a particular Sun–Moon alignment. The first slender waxing crescent becomes visible later, as the Moon moves away from the Sun in the sky. From Earth we see reflected sunlight on a changing portion of the lunar face. Observing the crescent is a different question from calculating the alignment.','Royal Observatory Greenwich: New crescent Moon'),
+ 'length':('Why the month may be 29 or 30 days','The cycle of lunar phases lasts about 29.5 days, but calendars count whole days. In communities that establish months by observation, the search for the next crescent on the twenty-ninth evening helps determine whether the current month finishes after 29 or 30 days. This explains why Ramadan does not always have the same number of days.','Royal Observatory Greenwich: New crescent Moon'),
+ 'visibility':('The same Moon can be harder to see in different places','Imagine two observers on the same evening. One has a clear view toward the western horizon after sunset; another has low clouds or a shallower lunar angle above the horizon. The second observer may be unable to see the crescent even though the astronomical phase is the same. Predicting lunar visibility requires more than knowing the exact time of New Moon.','US Naval Observatory: Crescent visibility'),
+ 'communities':('Why local calendars can differ','Some communities follow local observations; others follow a calendar announced elsewhere or use a different calculation method. A published date for one city or country therefore does not settle the date for everyone, even within the same country. Check the organization whose calendar applies to your community rather than interpreting a different date as a mistake.','Royal Observatory Greenwich: New crescent Moon'),
+ 'estimate':('What the 2027 calendar estimate means','The U.S. Naval Observatory’s tabular calendar gives February 8, 2027 as the first day of Ramadan 1448 AH, with the preceding sunset marking the beginning of that calendar day. This is a calculated reference date, not a confirmation of a local crescent sighting. Treat February 8 as an estimate and consult the relevant local announcement closer to the observance.','US Naval Observatory: 2027 calculated observances')},
+ 'related':'Science.html'}
+
+
 def candidates(query_rows,trend_rows):
  result=[]
  for slug,t in TOPICS.items():

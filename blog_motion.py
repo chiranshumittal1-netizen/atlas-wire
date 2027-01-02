@@ -157,6 +157,26 @@ def scene(slug,t):
     line(b,cx+dx*a,cy+dy*a,cx+dx*b2,cy+dy*b2,mix((81,147,162),(255,234,166),k/5),2)
    if f>.14:sphere(b,cx+dx*f,cy+dy*f,4,(245,218,145))
   ellipse(b,cx,cy,16,16,(133,223,204),2);disk(b,cx,cy,4,(239,226,164))
+ elif slug=='ramadan-moon-calendar':
+  # Three visual beats: a thin crescent, local horizon, and the year-length comparison.
+  if t<4:
+   for j in range(30):disk(b,54+(j*131)%850,135+(j*61)%240,1,(123,164,177))
+   for j,(x,r) in enumerate([(220,65),(480,65),(740,65)]):
+    disk(b,x,270,r,(216,226,217)); offset=[0,18,65][j];disk(b,x-offset,270,r,(25,49,64))
+    ellipse(b,x,270,r,r,(83,121,135),1)
+   for x in [350,610]:line(b,x-40,270,x+40,270,(154,203,192),3);poly(b,[(x+40,270),(x+27,259),(x+27,281)],(154,203,192))
+  elif t<8:
+   for cx,cloud in [(250,False),(710,True)]:
+    rect(b,cx-180,150,360,244,(37,80,102));rect(b,cx-180,350,360,44,(20,43,54))
+    disk(b,cx,235,32,(249,229,166));disk(b,cx-13,229,32,(37,80,102))
+    if cloud:
+     for k in range(5):disk(b,cx-65+k*31,235+(k%2)*14,33,(86,113,129))
+   line(b,480,162,480,393,(142,181,184),2)
+  else:
+   f=ease((t-8)/1.2)
+   rect(b,105,205,730*f,42,(233,186,126))
+   rect(b,105,309,708*f,42,(126,199,186))
+   if f>.99:line(b,813,359,813,388,(214,231,219),2);line(b,835,359,835,388,(214,231,219),2);line(b,813,388,835,388,(214,231,219),2)
  else:
   # Generic perspective knowledge cards for future guides; article facts supply the titles.
   for i in range(3):
@@ -181,6 +201,7 @@ def render(slug,out):
  elif slug=='aurora-forecast':title='Reading the aurora forecast';caps=['Solar-wind energy interacts with Earth’s magnetic field.','Kp describes broad geomagnetic activity, not a local time.','Check forecast location, darkness and local cloud cover.']
  elif slug=='tornado-watch-warning':title='Watch or warning?';caps=['Left: watch = potential tornadoes; prepare.','Right: warning = tornado threat; shelter now.','A warning can occur without a prior watch.']
  elif slug=='quadrantid-meteor-shower':title='Why meteors seem to radiate';caps=['Earth passes through a narrow trail of particles.','Meteor tracks appear to extend from a radiant.','Ideal hourly rates are not local visibility promises.']
+ elif slug=='ramadan-moon-calendar':title='One Moon. Two calendars.';caps=['New Moon, crescent, then more illumination.','Local sky conditions affect crescent visibility.','Lunar year: about 354 days; solar year: about 365.']
  else:title=article['title'];caps=[x['heading'] for x in article['sections'][:3]]
  if not shutil.which('ffmpeg'):raise RuntimeError('FFmpeg is not available')
  out=Path(out).resolve();out.parent.mkdir(parents=True,exist_ok=True)
@@ -190,6 +211,8 @@ def render(slug,out):
    f=d/(name+'.txt');f.write_text(text,encoding='utf-8'); filt=f"drawtext={fp}:textfile='{f}':expansion=none:fontsize={size}:fontcolor={clr}:x={x}:y={y}";filters.append(filt+(':'+f"enable='{enable}'" if enable else ''))
   add('ATLAS LENS / VISUAL GUIDE','tag',16,40,26,clr='0xA6D6CF');add(title[:64],'title',36,40,53);add('Conceptual illustration • not to scale','note',13,40,423,clr='0xC0D4DA')
   for i,c in enumerate(caps):add(c[:78],f'cap{i}',24,40,474,'between(t,'+str(i*4)+','+str((i+1)*4-.001)+')')
+  if slug=='ramadan-moon-calendar':
+   add('SOLAR YEAR  ·  365 DAYS','solarbar',18,105,176,'gte(t,8)',clr='0xE9BA7E');add('LUNAR YEAR  ·  354 DAYS','lunarbar',18,105,281,'gte(t,8)',clr='0x7EC7BA')
   cmd=['ffmpeg','-hide_banner','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-vf',','.join(filters),'-an','-c:v','libx264','-preset','fast','-crf','25','-pix_fmt','yuv420p','-movflags','+faststart',str(out)]
   with subprocess.Popen(cmd,stdin=subprocess.PIPE) as p:
    for i in range(FPS*SECONDS):p.stdin.write(scene(slug,i/FPS))
